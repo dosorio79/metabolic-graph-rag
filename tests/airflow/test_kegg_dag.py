@@ -14,8 +14,10 @@ pytestmark = pytest.mark.archived_airflow
 
 def _install_airflow_stubs() -> None:
     airflow = ModuleType("airflow")
-    operators = ModuleType("airflow.operators")
-    python_ops = ModuleType("airflow.operators.python")
+    providers = ModuleType("airflow.providers")
+    standard = ModuleType("airflow.providers.standard")
+    standard_operators = ModuleType("airflow.providers.standard.operators")
+    standard_python_ops = ModuleType("airflow.providers.standard.operators.python")
 
     class DummyDag:
         def __init__(self, dag_id, description, start_date, schedule, catchup, params, tags):
@@ -49,11 +51,17 @@ def _install_airflow_stubs() -> None:
         return DummyDag(*args, **kwargs)
 
     airflow.DAG = dag_context
-    python_ops.PythonOperator = DummyPythonOperator
+    airflow.providers = providers
+    providers.standard = standard
+    standard.operators = standard_operators
+    standard_operators.python = standard_python_ops
+    standard_python_ops.PythonOperator = DummyPythonOperator
 
     sys.modules["airflow"] = airflow
-    sys.modules["airflow.operators"] = operators
-    sys.modules["airflow.operators.python"] = python_ops
+    sys.modules["airflow.providers"] = providers
+    sys.modules["airflow.providers.standard"] = standard
+    sys.modules["airflow.providers.standard.operators"] = standard_operators
+    sys.modules["airflow.providers.standard.operators.python"] = standard_python_ops
 
 
 def _load_dag_module():
