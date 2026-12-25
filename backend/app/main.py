@@ -9,7 +9,7 @@ from backend.app.config import get_settings
 
 app = FastAPI(
     title="Metabolic Graph RAG API",
-    version="0.1.0",
+    version="0.5.0",
 )
 
 app.include_router(health.router, tags=["health"])

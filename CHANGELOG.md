@@ -6,6 +6,16 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-25
+
+### Changed
+- Migrated orchestration dependencies to Apache Airflow 3.4.1 and Prefect 3.9.9, including `structlog>=26.1.0`, and aligned the archived Airflow Docker runtime to `apache/airflow:3.4.1`.
+- Updated the archived Airflow DAG to import `PythonOperator` from `airflow.providers.standard.operators.python`.
+- Added dependency-lock and real orchestration import smoke tests.
+
+### Security
+- Updated `sqlparse` to 0.6.1 and removed vulnerable legacy transitive packages (`orjson`, `ujson`, `flask`, `flask-appbuilder`, and `apache-airflow-providers-fab`), resolving all 41 open Dependabot alerts.
+
 ## [0.4.1] - 2026-02-19
 
 ### Fixed
@@ -51,7 +61,8 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 ### Changed
 - Repository hygiene updates: stop tracking `.env` and ignore runtime artifacts.
 
-[Unreleased]: https://github.com/dosorio79/metabolic-graph-rag/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/dosorio79/metabolic-graph-rag/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/dosorio79/metabolic-graph-rag/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/dosorio79/metabolic-graph-rag/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/dosorio79/metabolic-graph-rag/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/dosorio79/metabolic-graph-rag/compare/v0.2.0...v0.3.0

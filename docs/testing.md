@@ -5,6 +5,8 @@
 - `tests/backend/`: API routes, response schemas, query service helpers, OpenAPI contract checks.
 - `tests/etl/`: KEGG parsing and normalization behavior.
 - `tests/airflow/`: archived Airflow DAG coverage.
+- `tests/test_dependency_versions.py`: dependency floor, lockfile, and Airflow Docker runtime checks.
+- `tests/test_orchestration_migration.py`: real Airflow 3 DAG and Prefect 3 flow import/CLI smoke checks.
 
 ## Local Commands
 
@@ -44,6 +46,7 @@ Workflow: `.github/workflows/ci.yml`
 - `tests` job:
   - installs dependencies with `uv sync --frozen`
   - runs `uv run pytest -m "not archived_airflow"`
+- The active suite also runs the dependency-lock and real Airflow 3 / Prefect 3 migration smoke tests.
 - `docker-smoke` job:
   - builds and starts `neo4j` + `api` via `docker compose`
   - waits for `/health` to report Neo4j status `ok`

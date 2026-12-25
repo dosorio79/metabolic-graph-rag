@@ -35,7 +35,8 @@ metabolic-graph-rag/
 - `uv` for dependency and lockfile management
 - Neo4j as graph database
 - FastAPI + Uvicorn for backend API
-- Airflow (Docker image) for scheduled ingestion orchestration
+- Prefect 3.9.9 for ingestion orchestration
+- Apache Airflow 3.4.1 (archived Docker runtime, optional)
 
 ## Quick Start
 
@@ -84,6 +85,8 @@ To start the archived Airflow stack (optional):
 ```bash
 docker compose -f orchestration/airflow/docker-compose.yml up -d
 ```
+
+The archived Airflow runtime uses `apache/airflow:3.4.1`.
 
 ### 4. Run ingestion manually
 
