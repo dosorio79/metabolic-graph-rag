@@ -6,6 +6,14 @@ The format is based on Keep a Changelog and this project follows Semantic Versio
 
 ## [Unreleased]
 
+### Changed
+- Migrated orchestration dependencies to Apache Airflow 3.4.1 and Prefect 3.9.9, including `structlog>=26.1.0`, and aligned the archived Airflow Docker runtime to `apache/airflow:3.4.1`.
+- Updated the archived Airflow DAG to import `PythonOperator` from `airflow.providers.standard.operators.python`.
+- Added dependency-lock and real orchestration import smoke tests.
+
+### Security
+- Updated `sqlparse` to 0.6.1 and removed vulnerable legacy transitive packages (`orjson`, `ujson`, `flask`, `flask-appbuilder`, and `apache-airflow-providers-fab`), resolving all 41 open Dependabot alerts.
+
 ## [0.4.1] - 2026-02-19
 
 ### Fixed
