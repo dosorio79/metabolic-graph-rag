@@ -71,3 +71,50 @@ print("RESULT:" + json.dumps({
         "task_module": "airflow.providers.standard.operators.python",
         "airflow_version": "3.4.1",
     }
+
+
+def test_prefect_flows_load_and_normalize_inputs(tmp_path):
+    result = _run_python(
+        """
+import importlib.metadata
+import json
+from orchestration.prefect.ingestion_flow import (
+    _normalize_pathway_ids,
+    batch_ingestion_flow,
+    ingestion_flow,
+)
+print("RESULT:" + json.dumps({
+    "ingestion_flow": ingestion_flow.name,
+    "batch_flow": batch_ingestion_flow.name,
+    "normalized": _normalize_pathway_ids('["map00010", "map00020"]'),
+    "csv": _normalize_pathway_ids("map00010, map00020"),
+    "prefect_version": importlib.metadata.version("prefect"),
+}))
+""",
+        tmp_path,
+    )
+    assert result == {
+        "ingestion_flow": "kegg_pathway_ingestion",
+        "batch_flow": "kegg_batch_pathway_ingestion",
+        "normalized": ["map00010", "map00020"],
+        "csv": ["map00010", "map00020"],
+        "prefect_version": "3.9.9",
+    }
+
+
+def test_prefect_flow_cli_help(tmp_path):
+    env = os.environ.copy()
+    env["AIRFLOW_HOME"] = str(tmp_path / "airflow")
+    env["PYTHONPATH"] = str(ROOT)
+    proc = subprocess.run(
+        [sys.executable, "orchestration/prefect/ingestion_flow.py", "--help"],
+        cwd=ROOT,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "--pathway-id" in proc.stdout
+    assert "--pathway-ids" in proc.stdout
+    assert "--fail-fast" in proc.stdout
