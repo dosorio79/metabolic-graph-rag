@@ -45,3 +45,12 @@ def test_lockfile_removes_unpatched_or_legacy_transitives():
         "apache-airflow-providers-fab",
     ):
         assert package not in versions
+
+
+def test_airflow_docker_runtime_matches_locked_version():
+    for relative_path in (
+        "docker/airflow/Dockerfile",
+        "orchestration/airflow/docker-compose.yml",
+    ):
+        content = (ROOT / relative_path).read_text(encoding="utf-8")
+        assert "apache/airflow:3.4.1" in content
