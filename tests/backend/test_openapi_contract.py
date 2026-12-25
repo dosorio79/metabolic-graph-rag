@@ -1,10 +1,14 @@
 from __future__ import annotations
 
+import tomllib
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
 from backend.app.main import app
 
 
+ROOT = Path(__file__).resolve().parents[2]
 client = TestClient(app)
 
 
@@ -41,3 +45,21 @@ def test_openapi_reaction_response_has_required_fields():
     assert "substrates" in properties
     assert "products" in properties
     assert "enzymes" in properties
+
+
+def test_openapi_version_matches_project_and_lock_version():
+    project_version = tomllib.loads(
+        (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    )["project"]["version"]
+    lock = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))
+    root_package = next(
+        package for package in lock["package"] if package["name"] == "metabolic-graph-rag"
+    )
+
+    response = client.get("/openapi.json")
+    assert response.status_code == 200
+    assert response.json()["info"]["version"] == project_version
+    assert root_package["version"] == project_version
+    assert f'version: "{project_version}"' in (ROOT / "docs/openapi.yaml").read_text(
+        encoding="utf-8"
+    )
